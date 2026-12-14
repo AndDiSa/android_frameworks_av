@@ -1890,10 +1890,10 @@ status_t ACodec::configureCodec(
         }
 
         if (err != OK) {
-            ALOGE("Encoder could not be configured to emit SPS/PPS before "
-                  "IDR frames. (err %d)", err);
-
-            return err;
+            ALOGW("Encoder could not be configured to emit SPS/PPS before "
+                  "IDR frames. (err %d), ignoring", err);
+            prependSPSPPS = 0;
+            err = OK;
         }
     }
 
